@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeMaster Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>GradeMaster</h1>
+            </div>
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Students</span>
+                    <span id="student-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Class Average</span>
+                    <span id="average-score" class="stat-value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="controls-bar">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search students by name or email...">
+                </div>
+                <div class="filters">
+                    <select id="subject-filter" class="filter-select">
+                        <option value="all">All Subjects</option>
+                    </select>
+                    <button id="add-student-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            {% for subject in subjects %}
+                            <th>{{ subject | capitalize }}</th>
+                            {% endfor %}
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div id="add-student-modal" class="modal">
+        <div class="modal-content glassmorphism">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Student</h2>
+                <button id="close-modal-btn" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email Address</label>
+                    <input type="email" id="student-email" required>
+                </div>
+                
+                <div class="grades-grid">
+                    <div class="form-group">
+                        <label for="math-grade">Math</label>
+                        <input type="number" id="math-grade" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="science-grade">Science</label>
+                        <input type="number" id="science-grade" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="literature-grade">Literature</label>
+                        <input type="number" id="literature-grade" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="history-grade">History</label>
+                        <input type="number" id="history-grade" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="art-grade">Art</label>
+                        <input type="number" id="art-grade" min="0" max="100" value="0">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" id="save-student-btn" class="btn btn-primary btn-block">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
